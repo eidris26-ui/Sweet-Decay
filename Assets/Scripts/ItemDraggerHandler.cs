@@ -31,15 +31,15 @@ public class ItemDraggerHandler : MonoBehaviour, IBeginDragHandler, IDragHandler
         canvasGroup.alpha = 1f;
 
         Slots dropSlot = eventData.pointerEnter?.GetComponent<Slots>();
-        if(dropSlot == null)
+        if (dropSlot == null)
         {
             GameObject dropItem = eventData.pointerEnter;
-            if(dropItem != null)
+            if (dropItem != null)
             {
                 dropSlot = dropItem.GetComponentInParent<Slots>();
             }
         }
-    
+
         Slots originalSlot = originalParent.GetComponent<Slots>();
 
         if (dropSlot != null)
@@ -61,9 +61,40 @@ public class ItemDraggerHandler : MonoBehaviour, IBeginDragHandler, IDragHandler
         }
         else
         {
-            transform.SetParent(originalParent); // If There Is No Slot For The Item To Be Dropped To It Will Snap It Back To It's Original Slot Which Is It's Original Parent
+            if (!IsWithinInventory(eventData.position))
+            {
+
+            }
+            else
+            {
+                transform.SetParent(originalParent); // If There Is No Slot For The Item To Be Dropped To It Will Snap It Back To It's Original Slot Which Is It's Original Parent
+            }
         }
 
         GetComponent<RectTransform>().anchoredPosition = Vector2.zero; // Sends Item To Center
     }
+
+    bool IsWithinInventory(Vector2 mousePosition)
+    {
+        RectTransform hotbarRect = originalParent.parent.GetComponent<RectTransform>();
+        return RectTransformUtility.RectangleContainsScreenPoint(hotbarRect, mousePosition);
+    }
+
+    void DropItem(Slots originalSlot)
+    {
+        originalSlot.currentItem = null;
+
+        Transform tempTableTransform = GameObject.FindGameObjectWithTag("Table")?.transform;
+
+
+
+
+
+    }
+
+
+
+
+
+    
 }
