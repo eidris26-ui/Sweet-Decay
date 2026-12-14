@@ -13,19 +13,20 @@ public class PlayerItemCollector : MonoBehaviour
     }
     private void OnTriggerEnter(Collider collision)
     {
-        if(collision.CompareTag("Item"))
-        {
-            Item item = collision.GetComponent<Item>();
-            if(item != null)
+            if (collision.CompareTag("Item"))
             {
-                bool itemAdded = hotbarController.AddItem(collision.gameObject);
-                if(itemAdded)
+                Item item = collision.GetComponent<Item>();
+                if (item != null)
                 {
-                    Destroy(collision.gameObject);
+                    bool itemAdded = hotbarController.AddItem(collision.gameObject);
+                    if (itemAdded)
+                    {
+                        Destroy(collision.gameObject);
+                    }
                 }
-            }
 
-        }
+            }
     }
+
 
 }

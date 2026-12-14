@@ -19,11 +19,9 @@ public class ClickPlace : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (gameObject)
+
+
     }
-
-
-
 
 
 
