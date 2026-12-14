@@ -7,6 +7,7 @@ public class ItemDraggerHandler : MonoBehaviour, IBeginDragHandler, IDragHandler
 {
     Transform originalParent;
     CanvasGroup canvasGroup;
+
     void Start()
     {
         canvasGroup = GetComponent<CanvasGroup>();
@@ -83,13 +84,6 @@ public class ItemDraggerHandler : MonoBehaviour, IBeginDragHandler, IDragHandler
     void DropItem(Slots originalSlot)
     {
         originalSlot.currentItem = null;
-
-        Transform tempTableTransform = GameObject.FindGameObjectWithTag("Table")?.transform;
-
-
-
-
-
     }
 
 
