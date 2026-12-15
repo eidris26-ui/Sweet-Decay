@@ -1,12 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class GameFlow : MonoBehaviour
+public class CorrectOrder : MonoBehaviour
 {
-    public static int orderValue = 100000;
-    public static int plateValue = 000000;
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -15,7 +10,7 @@ public class GameFlow : MonoBehaviour
 
     // Update is called once per frame
     void Update()
-    { 
+    {
         
     }
 }
