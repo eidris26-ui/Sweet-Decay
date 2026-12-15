@@ -23,7 +23,7 @@ public class Spawner : MonoBehaviour
 
         if (timeSinceLastSpawn > timeToNextSpawn)
         {
-            Instantiate(objectsToSpawn, GameObject.Find("D1").transform.position, Quaternion.identity);
+            Instantiate(objectsToSpawn, GameObject.Find("D1").transform.position, Quaternion.identity); // Clones Item And Spawns It At "D1"
             timeToNextSpawn = Random.Range(minSpawnTime, maxSpawnTime);
             timeSinceLastSpawn = 0.0f;
         }
