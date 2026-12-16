@@ -24,6 +24,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5063128381274328668, guid: 5d0dae82084c81f4b9648181524bb6b4, type: 3}
+      propertyPath: foodValue
+      value: 500
+      objectReference: {fileID: 0}
     - target: {fileID: 8635554127564122586, guid: 5d0dae82084c81f4b9648181524bb6b4, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
