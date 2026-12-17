@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Net.NetworkInformation;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PickUpItemsExpirmeent : MonoBehaviour
 {
@@ -13,7 +15,7 @@ public class PickUpItemsExpirmeent : MonoBehaviour
     }
     private void OnTriggerEnter(Collider collision)
     {
-        if (collision.CompareTag("Item"))
+        if (collision.CompareTag("Item") && Keyboard.current.eKey.wasPressedThisFrame) 
         {
             Item item = collision.GetComponent<Item>();
             if (item != null)
@@ -24,10 +26,8 @@ public class PickUpItemsExpirmeent : MonoBehaviour
                     Destroy(collision.gameObject);
                 }
             }
-
         }
     }
-
 }
 
 

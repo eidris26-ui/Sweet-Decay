@@ -24,9 +24,6 @@ public class PlayerItemCollector : MonoBehaviour
                         Destroy(collision.gameObject);
                     }
                 }
-
             }
     }
-
-
 }
