@@ -15,10 +15,10 @@ public class PlayerItemCollector : MonoBehaviour
     {
             if (collision.CompareTag("Item"))
             {
-                Item item = collision.GetComponent<Item>();
-                if (item != null)
+                Item item = collision.GetComponent<Item>(); // Gets Script From Item 
+                if (item != null) // Checks If Item Is Not Gone Or Smth </3
                 {
-                    bool itemAdded = hotbarController.AddItem(collision.gameObject);
+                    bool itemAdded = hotbarController.AddItem(collision.gameObject); // Adds Item To Hotbar
                     if (itemAdded)
                     {
                         Destroy(collision.gameObject);
