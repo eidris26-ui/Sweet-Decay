@@ -11,19 +11,23 @@ public class PickUpItemsExpirmeent : MonoBehaviour
     {
         hotbarController = Object.FindAnyObjectByType<HotbarController>();
     }
-    void Update()
+    private void OnTriggerEnter(Collider collision)
     {
-        if (Input.GetKeyDown(KeyCode.E))
+        if (collision.CompareTag("Item"))
         {
-            if (CompareTag("Item"))
+            Item item = collision.GetComponent<Item>();
+            if (item != null)
             {
-                    bool itemAdded = hotbarController.AddItem(gameObject);
-                    if (itemAdded)
-                    {
-                        Destroy(gameObject);
-                    }
-                    
-            }     
+                bool itemAdded = hotbarController.AddItem(collision.gameObject);
+                if (itemAdded)
+                {
+                    Destroy(collision.gameObject);
+                }
+            }
+
         }
     }
+
 }
+
+
